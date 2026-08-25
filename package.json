@@ -1,0 +1,37 @@
+{
+  "name": "notebook-heading-nav",
+  "displayName": "Notebook Heading Navigation",
+  "description": "Jupyter-style arrow-key heading navigation and folding for VS Code notebooks.",
+  "version": "0.2.0",
+  "publisher": "local",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "notebookHeadingNav.onLeftArrow", "title": "Notebook: Heading Nav - Left Arrow (fold / go up)" },
+      { "command": "notebookHeadingNav.onRightArrow", "title": "Notebook: Heading Nav - Right Arrow (unfold / go down)" },
+      { "command": "notebookHeadingNav.gotoNextHeading", "title": "Notebook: Go to Next Heading Cell" },
+      { "command": "notebookHeadingNav.gotoPreviousHeading", "title": "Notebook: Go to Previous Heading Cell" }
+    ],
+    "configuration": {
+      "title": "Notebook Heading Navigation",
+      "properties": {
+        "notebookHeadingNav.maxLevel": {
+          "type": "number",
+          "default": 6,
+          "minimum": 1,
+          "maximum": 6,
+          "description": "Only headings at or above this level are navigation targets."
+        },
+        "notebookHeadingNav.revealType": {
+          "type": "string",
+          "enum": ["default", "inCenterIfOutsideViewport", "atTop"],
+          "default": "atTop",
+          "description": "Scroll position of the target cell."
+        }
+      }
+    }
+  }
+}
